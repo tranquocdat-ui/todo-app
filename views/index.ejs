@@ -1,0 +1,53 @@
+<h3>Xin chào <%= user.fullName %> (<%= user.role %>)</h3>
+<a href="/logout">Logout</a>
+
+<hr>
+
+<form method="POST" action="/tasks">
+    <input name="title" placeholder="Tên task">
+
+    <% if (user.role === 'admin') { %>
+        <h4>Assign cho user</h4>
+        <% allUsers.forEach(u => { %>
+            <label>
+                <input type="checkbox" name="assignedTo" value="<%= u._id %>">
+                <%= u.fullName %>
+            </label><br>
+        <% }) %>
+    <% } %>
+
+    <button>Thêm task</button>
+</form>
+
+<hr>
+
+<ul>
+<% tasks.forEach(task => { %>
+    <li>
+        <b><%= task.title %></b>
+
+        <% if (task.isCompleted) { %>
+            ✅
+        <% } %>
+
+        <ul>
+            <% task.assignments.forEach(a => { %>
+                <li>
+                    <%= a.user.fullName %> :
+                    <%= a.completed ? '✔' : '❌' %>
+                </li>
+            <% }) %>
+        </ul>
+
+        <% if (!task.isCompleted) { %>
+        <form method="POST" action="/tasks/<%= task._id %>/complete">
+            <button>Done</button>
+        </form>
+        <% } %>
+
+        <form method="POST" action="/tasks/<%= task._id %>/delete">
+            <button>Xóa</button>
+        </form>
+    </li>
+<% }) %>
+</ul>

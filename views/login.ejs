@@ -1,0 +1,24 @@
+<h2>Login</h2>
+<form action="/login" method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+<hr>
+
+<h2>Register</h2>
+<form action="/register" method="POST">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="text" name="fullName" placeholder="Full name" required>
+
+    <select name="role">
+        <option value="normal">Normal</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit">Register</button>
+</form>
+
+
